@@ -1,60 +1,40 @@
-\# CyberStore - Backend
+# CyberStore - Backend
 
-
-
-\## Descripción
-
-
+## Descripción
 
 CyberStore es un sistema web de venta de productos tecnológicos.  
 
 Este repositorio contiene el backend desarrollado con Spring Boot, encargado de gestionar la lógica del negocio, la seguridad, la autenticación, las APIs REST y la conexión con la base de datos MySQL.
 
-
-
 El backend permite administrar usuarios, productos, categorías, carrito de compras, pedidos, estados de pedido y reportes.
 
+---
 
+## Tecnologías utilizadas
 
-\---
+- Java
 
+- Spring Boot
 
+- Spring Security
 
-\## Tecnologías utilizadas
+- JWT
 
+- Spring Data JPA
 
+- Hibernate
 
-\- Java
+- MySQL
 
-\- Spring Boot
+- Maven
 
-\- Spring Security
+- Railway
 
-\- JWT
+---
 
-\- Spring Data JPA
-
-\- Hibernate
-
-\- MySQL
-
-\- Maven
-
-\- Railway
-
-
-
-\---
-
-
-
-\## Arquitectura del backend
-
-
+## Arquitectura del backend
 
 El backend está organizado bajo una arquitectura por capas:
-
-
 
 ```text
 
@@ -71,8 +51,6 @@ DTO
 Security
 
 Config
-
-
 
 Descripción de capas
 
@@ -180,43 +158,29 @@ GET	/reportes/resumen	Mostrar resumen del sistema
 
 Estados del pedido
 
-
-
 El sistema utiliza los siguientes estados:
-
-
 
 PENDIENTE
 
 CONFIRMADO
 
-EN\_PREPARACION
+EN_PREPARACION
 
-EN\_CAMINO
+EN_CAMINO
 
 ENTREGADO
 
 CANCELADO
 
-
-
 Flujo principal:
 
-
-
-PENDIENTE → CONFIRMADO → EN\_PREPARACION → EN\_CAMINO → ENTREGADO
+PENDIENTE → CONFIRMADO → EN_PREPARACION → EN_CAMINO → ENTREGADO
 
 Seguridad
 
-
-
 El sistema usa autenticación mediante JWT.
 
-
-
 Roles implementados:
-
-
 
 ADMIN
 
@@ -230,83 +194,52 @@ El usuario ADMIN puede gestionar productos, categorías, usuarios, pedidos y rep
 
 Base de datos
 
-
-
 Base de datos utilizada:
-
-
 
 MySQL
 
-
-
 En producción, la base de datos se encuentra desplegada en Railway.
-
-
 
 Variables de entorno
 
+Configura las variables en el entorno del proceso o en Railway antes de arrancar. Genera JWT_SECRET con `openssl rand -hex 32`. No guardes la clave en Git. Al cambiarla, inicia sesión de nuevo.
 
+```dotenv
 
-Para producción se utilizan variables de entorno:
+DB_URL=jdbc:mysql://HOST:PUERTO/BASE_DATOS
 
+DB_USERNAME=usuario
 
+DB_PASSWORD=
 
-DB\_URL=jdbc:mysql://HOST:PUERTO/BASE\_DATOS
-
-DB\_USERNAME=usuario
-
-DB\_PASSWORD=password
+JWT_SECRET=
 
 PORT=8080
-
-
+```
 
 Archivo de configuración:
-
-
 
 src/main/resources/application.properties
 
 Despliegue
 
-
-
 El backend fue desplegado en Railway.
-
-
 
 URL del backend:
 
-
-
 https://tienda-production-856f.up.railway.app
-
-
 
 Prueba de funcionamiento:
 
-
-
 https://tienda-production-856f.up.railway.app/auth/test
-
-
 
 Respuesta esperada:
 
-
-
 FUNCIONA
-
-
 
 Autor
 
-
-
 Proyecto desarrollado por:
-
-
 
 Victor Flores
 
@@ -314,15 +247,7 @@ Jade Medina
 
 Marco Leon
 
-
-
-
-
 Carrera:
 
-
-
 Ingeniería de Sistemas e Informática
-
-
 
