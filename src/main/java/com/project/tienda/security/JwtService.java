@@ -16,14 +16,22 @@ import java.util.function.Function;
 @Service
 public class JwtService {
 
-    private static final String SECRET =
-            "tienda_secret_key_2026_tienda_secret_key_2026";
+    private final Key signingKey;
+
+    public JwtService(@org.springframework.beans.factory.annotation.Value("${JWT_SECRET}") String secret) {
+        if (secret == null || secret.trim().isEmpty()) {
+            throw new IllegalArgumentException("Configura JWT_SECRET");
+        }
+        byte[] bytes = secret.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        if (bytes.length < 32) {
+            throw new IllegalArgumentException("JWT_SECRET requiere al menos 32 bytes");
+        }
+        this.signingKey = Keys.hmacShaKeyFor(bytes);
+    }
 
     private Key getSignKey() {
 
-        return Keys.hmacShaKeyFor(
-                SECRET.getBytes()
-        );
+        return signingKey;
     }
 
     public String generateToken(String email, String rol) {
